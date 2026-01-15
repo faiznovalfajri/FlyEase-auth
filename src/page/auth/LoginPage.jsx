@@ -1,14 +1,42 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import InputProps from '../../components/InputProps'
 
 const LoginPage = () => {
+
+  // untuk menyimpan nilai
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  // untuk pindah halaman
+  const navigasi = useNavigate();
+
+  // untuk mencegah halaman reload
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // untuk validasi, bagian localstorage di masukkan ke dalam variabel dan dibagian localstorage 
+    // gunakan getItem untuk mengambil data yang sudah dibuat di halaman register
+
+    const emaildb = localStorage.getItem("email");
+    const passworddb = localStorage.getItem("password");
+
+    if(email === emaildb && password === passworddb) {
+      localStorage.setItem("isLogin", "true");
+      navigasi("/home");
+      window.location.reload()
+
+    } else {
+      alert("akun belum tersedia, silah daftarkan akun kamu");
+    };
+  }
+
   return (
     <div className='w-screen h-screen bg-[#4788D7] flex items-center justify-center flex-col'>
       <h1 className='text-2xl font-extrabold text-white mb-10'>Sign In</h1>
 
       {/* form login */}
-      <form className='w-[328px] h-auto'>
+      <form onSubmit={handleSubmit} className='w-[328px] h-auto'>
 
         {/* input email */}
         <InputProps
@@ -18,6 +46,7 @@ const LoginPage = () => {
           alt={"icon email"}
           typeInput={"text"}
           placeholderInput={"masukan email"}
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         {/* input password */}
@@ -28,6 +57,7 @@ const LoginPage = () => {
           alt={"icon password"}
           typeInput={"password"}
           placeholderInput={"masukan password"}
+          onChange={(e) => setPassword(e.target.value)}
         />
         <p className='text-end mt-1 text-white'>Forgot password?</p>
         <button className='w-full py-3 bg-white rounded-full mt-8 text-lg font-semibold text-[#4788D7]'>Login</button>

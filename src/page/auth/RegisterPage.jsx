@@ -86,7 +86,7 @@ const RegisterPage = () => {
 
     {/* content link register */}
     <p className='text-white text-sm mt-5' >
-    do you have an account? <Link className='font-bold' to={'/register'} >Sign in</Link>
+    do you have an account? <Link className='font-bold' to={'/login'} >Sign in</Link>
     </p>
   </div>
   )
